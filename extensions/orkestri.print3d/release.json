@@ -1,7 +1,7 @@
 {
-  "version": "1.2.0",
-  "package": "https://github.com/MatheusSMA/orkestri-extensions/releases/download/packages-2026-11-29-result-view/orkestri.print3d-1.2.0.zip",
-  "size": 260756,
-  "sha256": "03e395a7487ba26b6dd164c187340d3d3201a323e7e99a5e3fef87a82f0e5fa9",
-  "signature": "W/cdIkDuuRxs0AcRsoPPyfDYzSHx7ySwuSGyw4FZ/Sn8/fBlZcGY3caVj3/8ds5jtlOY6oXm4FrwK6SoCyqfAA=="
+  "version": "1.3.0",
+  "package": "https://github.com/MatheusSMA/orkestri-extensions/releases/download/packages-2026-11-29-print3d-1.3.0/orkestri.print3d-1.3.0.zip",
+  "size": 264254,
+  "sha256": "389039c54faf20da14a24602cedf222d91a0f1fe32cd62165b07ca6171214050",
+  "signature": "9gyEUNHBvvtslB1fP59Kz3ZaW84rqk5dJX/9dH+xIbB0PhtAPJgxcRMpIMytjWBlY+KG5RP6w3H2X+H7XeqYCg=="
 }

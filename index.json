@@ -393,9 +393,9 @@
     {
       "id": "orkestri.print3d",
       "name": "Impressão 3D",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "publisher": "orkestri",
-      "description": "3D printing in a card: the model a linked agent writes in the workspace's folder (STL, OBJ, 3MF, GLB) shown live, its overhangs in red, size, volume and fit; a G-code's layers; a Klipper/Moonraker printer (Creality K1C) with its camera. OrcaSlicer comes along as its own window in a card: the one installed on the computer, else its official portable build (pinned sha256). Viewer: three.js (MIT); OrcaSlicer: AGPL-3.0.",
+      "description": "3D printing in a card: the model a linked agent writes (STL, OBJ, 3MF, GLB) shown live with its overhangs, size and fit; a chat with that agent; slicing with OrcaSlicer's engine without its window (layer, infill, walls, supports, filament) and the G-code's layers; a Klipper/Moonraker printer (Creality K1C) with camera and print button. OrcaSlicer's window still comes as a card when wanted. Viewer: three.js (MIT); OrcaSlicer: AGPL-3.0.",
       "kinds": [
         "app"
       ],
@@ -404,10 +404,10 @@
         "network",
         "files"
       ],
-      "package": "https://github.com/MatheusSMA/orkestri-extensions/releases/download/packages-2026-11-29-result-view/orkestri.print3d-1.2.0.zip",
-      "size": 260756,
-      "sha256": "03e395a7487ba26b6dd164c187340d3d3201a323e7e99a5e3fef87a82f0e5fa9",
-      "signature": "W/cdIkDuuRxs0AcRsoPPyfDYzSHx7ySwuSGyw4FZ/Sn8/fBlZcGY3caVj3/8ds5jtlOY6oXm4FrwK6SoCyqfAA==",
+      "package": "https://github.com/MatheusSMA/orkestri-extensions/releases/download/packages-2026-11-29-print3d-1.3.0/orkestri.print3d-1.3.0.zip",
+      "size": 264254,
+      "sha256": "389039c54faf20da14a24602cedf222d91a0f1fe32cd62165b07ca6171214050",
+      "signature": "9gyEUNHBvvtslB1fP59Kz3ZaW84rqk5dJX/9dH+xIbB0PhtAPJgxcRMpIMytjWBlY+KG5RP6w3H2X+H7XeqYCg==",
       "icon": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAYAAADDPmHLAAADsElEQVR4nO2dO27bQBRFSSNVFuGX0m3gPagMhCwhGwmyoRTZR5BWpaVFpE0gAxT8oShSGs7cd+89hV2Jsn3OvBkTltx3K3L/6eHfmtdX4fC069e6dtELW3i+IIpcyOLzhnDTBSw+fwhXPdDieUK4W/oAy8flGjeLArB8fJY6mjUyLJ53S7g4ASw/L3PcTQZg+fm55HDxIdBwcTYAr34eplyOBmD5fJxz+i4Ay+dlzK3PAOK8CsCrn5+3jj0BxDkF4NWvw0vXngDiPAfg1a/H4NwTQBwHII58APvvh06ZXnX/HxMfP+47NeQCmLPiQygEmQCuGfUhEAJ9ACX2+CAOgfoQWOqAtyc+KFJOgDWFBdk0oAqg5koNkhAoAmg5oiN5CKkDQNqbI2kIKQNAEp89hFQBIIvPGkKKADKJzxYCdACZxWcJATIAJvHoIcDdCWSWj/j9wUwAtB+MyjRoHoCieKQQmgVg8RghVA/A4rFCqBbAzy+77vHzxxpPxUFsuvi2W/1pPnQV+f3n7/NnhzBBbLqaVA1gwCG0F980gAGH0DUTDxGAdAjRVjzkncAhBHoCQz7MBJCZBoEjHjYAyhACTzx8ABQhBK74NAGkDCHwxacLIEUIkUd82gAgQ4h84tMHABFC5BVPE0CTECK/eLoAqoQQPOIh7wRC31UMPvmUE6D4NAhO8RIB3BRCcIuXCmBRCKEhXjKAyRBCSzz9IXB2CLGRld+pB2AcgDwOQBwHII4DEMcBiOMAxHEA4jgAcRyAOA5AHAcgjgMQxwGI4wDEcQDiOABxHIA4DkAcByCOAxDHAYjjAMRxAOJUe2XQ118PpzeNNtPUeJPoZi8NcwgY4pu/NtAhtBUP8+JQ5RCioXiYABRDCADxsL8FDCGwEkDyoSYA+zQIMPHQATCFEKDiUwSQOYQAF58qgEwhRBLxKQNADiGSiU8dAFIIkVQ8RQAtQ4jk4qkCqBlCkIinDGDNEIJMPOydQMS7ikEqn3YClJoGQSxeJoBrQggB8QP98UOtfyGPxBDC43YrKf7I4WnXy0yAcxNhv9UTL3MInEMIyz8iH4A6d8Ne0PoLMXUZnHsCiHMKwFNAh5euPQHEeRWApwA/bx17AojzLgBPAV7G3I5OAEfAxzmnZ7cAR8DDlEufAcSZDMBTID+XHF6cAI4gL3PcLZKr+HcDGVmyaBedATwN8FnqaPEh0BHgco2bm2R6S8DglkVZZDU7hDaUmMZFx7lDqEPJbXjV/dxBlGHNc9d/qitzQsz3SkgAAAAASUVORK5CYII="
     },
     {
