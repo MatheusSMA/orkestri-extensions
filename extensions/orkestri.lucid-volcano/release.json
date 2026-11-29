@@ -1,7 +1,7 @@
 {
-  "version": "1.0.1",
-  "package": "https://github.com/MatheusSMA/orkestri-extensions/releases/download/packages-2026-11-19-lucid-volcano-1.0.1/orkestri.lucid-volcano-1.0.1.zip",
-  "size": 9510,
-  "sha256": "3a59752a1f0318dc08598945c216eb2640a9430b9c5e95da0eb3fc0f2bddb546",
-  "signature": "/zjLiplebwtY7VeCKEXrGs7P7YAEW5P7L904rHYeim3t7pUCKwjGc+PjZ7S34TZa9IfWzCDXyWT9Uh3Ae90PDg=="
+  "version": "1.1.0",
+  "package": "https://github.com/MatheusSMA/orkestri-extensions/releases/download/packages-2026-11-29-lucid-volcano-1.1.0/orkestri.lucid-volcano-1.1.0.zip",
+  "size": 9153,
+  "sha256": "c8c434015f836bf905d2966c206fa13269e9a91ad41aa9d1bb56e7a88ed64a0e",
+  "signature": "YEHm5nJBJbSix23AhrrJmdwvbvdIbvaLcpjdpvAnLUfiW3QRdWhAF95Dc0lYFLbZ/ZSEde9KAclSmeS4sg03Ag=="
 }
