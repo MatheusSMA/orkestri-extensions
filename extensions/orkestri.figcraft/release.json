@@ -1,7 +1,7 @@
 {
-  "version": "1.1.0",
-  "package": "https://github.com/MatheusSMA/orkestri-extensions/releases/download/packages-2026-11-29-craft-110/orkestri.figcraft-1.1.0.zip",
-  "size": 137769,
-  "sha256": "ebb8cd0796eb276327df9d6924e811a383b75eab64dff338d7a44584cbbd9034",
-  "signature": "imtdGvlaMLN/rE7NUjEqW5ObAERPcGt5WOAPA22sNvqLJoozZgYkJ0xocLG/hCe73zsOcTmyMQP2hsmp1tioAQ=="
+  "version": "1.2.0",
+  "package": "https://github.com/MatheusSMA/orkestri-extensions/releases/download/packages-2026-11-29-craft-120/orkestri.figcraft-1.2.0.zip",
+  "size": 137832,
+  "sha256": "ab9ee009f131b906f2dd465df3c9ee863cde998a1414316341295937142a08df",
+  "signature": "khJsgIIxhVePQGTZ+agGMEXzT/kyNyifnNVIXtaThq9hV+UMQNsSmHRdq3HxOkYHMBzUOFXpp0XPv+Gd68oCAQ=="
 }
