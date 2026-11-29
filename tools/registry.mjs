@@ -22,7 +22,7 @@ const MAX_PACKAGE = 50 << 20, MAX_UNPACKED = 200 << 20, MAX_TEXT = 256 << 10, MA
 const KINDS = ['contributions', 'app', 'plugin'];
 // The built-in card kinds an extension unlocks (`contributes.cards`): Orkestri draws them, the extension brings what
 // they run on (the notebook cells: a Python with ipykernel).
-const CARDS = ['notebookCell', 'serviceBlock', 'docker', 'ssh', 'dictation', 'music'];
+const CARDS = ['notebookCell', 'serviceBlock', 'docker', 'ssh', 'dictation', 'music', 'tokenMeter'];
 const PERMISSIONS = ['process', 'localhost', 'network', 'files'];
 const THEME_TOKENS = [
   'background', 'canvas_bg', 'grid_line', 'bg', 'bg_elevated', 'bg_hover', 'bg_active', 'fg', 'fg_muted', 'fg_subtle', 'border',
@@ -207,7 +207,7 @@ function validate(m, files) {
         if (item.os !== undefined && !['windows', 'linux'].includes(item.os)) fail('contributes.cards: os must be "windows" or "linux"');
         // What the card talks to is the package's (Jupyter's kernel.py on its own Python): Orkestri keeps it alive.
         // A card that only unlocks a feature of Orkestri (music) talks to nothing.
-        if (item.kind !== 'music' && !commandLine(item.controller)) fail('contributes.cards: controller must be { command, args, env } (what the card talks to comes with the package)');
+        if (!['music', 'tokenMeter'].includes(item.kind) && !commandLine(item.controller)) fail('contributes.cards: controller must be { command, args, env } (what the card talks to comes with the package)');
         if (['controller', 'download', 'setup', 'path'].some((k) => item[k] !== undefined) && !permissions.includes('process')) fail('a card that runs a program needs the permission "process"');
         // Or a folder of the package that holds it all (Jupyter's Python with ipykernel, shipped inside).
         if (has('path')) {
@@ -229,6 +229,13 @@ function validate(m, files) {
         const service = items.some((a) => isObject(a) && a.id === item.item && a.service === true);
         if (!service || Object.keys(item).some((k) => !['id', 'name', 'icon', 'item'].includes(k))) fail('contributes.apps: item names a service app of the package ("service": true); an item app is { id, name, icon, item }');
         if (!(typeof item.icon === 'string' && word(item.icon))) fail('contributes.apps: icon must be a glyph name (the canvas menu and the card show it)');
+      } else if (has('page')) {
+        // A web page of the package (Excalidraw) shown in a portal card as a local page: no program, no server.
+        named('id');
+        short('name', 100);
+        if (Object.keys(item).some((k) => !['id', 'name', 'icon', 'page'].includes(k))) fail('contributes.apps: a page app is { id, name, icon, page }');
+        if (!(typeof item.icon === 'string' && word(item.icon))) fail('contributes.apps: icon must be a glyph name');
+        if (!(typeof item.page === 'string' && item.page.endsWith('.html') && files.has(inside(item.page)))) fail('contributes.apps: page must be an .html file of the package');
       } else {
         named('id');
         short('name', 100);
