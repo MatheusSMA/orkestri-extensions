@@ -1,7 +1,7 @@
 {
-  "version": "1.0.0",
-  "package": "https://github.com/MatheusSMA/orkestri-extensions/releases/download/packages-2026-11-29-reacut-voicestudio/orkestri.reacut-1.0.0.zip",
-  "size": 12025,
-  "sha256": "0b348232bc78fdf8069ce711e095b047ea8fde1e007822ea27c63b28d784357b",
-  "signature": "PhFmFqBMVBn+lOfPbtJ6Qg3UIdOYPLgCLALvSuGlgc4qGbqBZwHmkIZyfT+IAf20mMgRPshw2rzPHdOhKyo2Aw=="
+  "version": "1.1.0",
+  "package": "https://github.com/MatheusSMA/orkestri-extensions/releases/download/packages-2026-11-29-uptime-orca-reacut/orkestri.reacut-1.1.0.zip",
+  "size": 11137,
+  "sha256": "faec1494189606f832b30349a59143db125b7dd3ef595f9012173f91224ac905",
+  "signature": "r3Ukmg7XpcrDp5kO0T9L0FCqkUWc4PZbin/lZp7OZiSZMjGJucp23FA4OBW5MWNv4fZL6y4jIf3irVX1snAOBg=="
 }

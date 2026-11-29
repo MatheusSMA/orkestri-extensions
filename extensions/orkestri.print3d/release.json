@@ -1,7 +1,7 @@
 {
-  "version": "1.0.0",
-  "package": "https://github.com/MatheusSMA/orkestri-extensions/releases/download/packages-2026-11-29-print3d-drawdb/orkestri.print3d-1.0.0.zip",
-  "size": 262251,
-  "sha256": "3aced2bd7eca1ce81f2e4ac4ff13367072db9bc1c50a89b468b775c03af690c1",
-  "signature": "wFgfwkL88M6MU4s4Mdjnd8LjPqZYtPdG2ZTrKWdxkWvE707axAZwDmvOnuzaIsAU4Atp/iVLe3EP4YB6MywpAA=="
+  "version": "1.1.0",
+  "package": "https://github.com/MatheusSMA/orkestri-extensions/releases/download/packages-2026-11-29-uptime-orca-reacut/orkestri.print3d-1.1.0.zip",
+  "size": 259633,
+  "sha256": "e10e08ab79768d210d1c47366aa62bd4138b0e155f6653be1dd6e7b5b0b4f60d",
+  "signature": "wS0qdinhJ5KLMEC4UTFbgbNN/4XrfuBndVFw+gRep3Mh2F6Vz6D/ZK8ZU5dMogS6tFldKAxkdvlJ4jFK5bChDw=="
 }
