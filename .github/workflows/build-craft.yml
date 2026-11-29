@@ -1,0 +1,126 @@
+name: build-craft
+
+# Builds the nine ArtCraft apps (github.com/storytold, MIT OR Apache-2.0) for Windows x64 at the versions the
+# orkestri.<app> packages use, with tools/craft/patch.ps1 (their colours from the theme file Orkestri writes),
+# and publishes them as one release of this repository. Run by hand (Actions > build-craft > Run workflow).
+# Each build follows the app's own release (craft-common-actions release.yml and packaging/windows/package.ps1):
+# craft-fonts at the app's pin, craft-i18n when the app pins it, Rust stable, the static C runtime. Not
+# signed, no MSI.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: ${{ matrix.app }}
+    runs-on: windows-latest
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { app: figcraft, version: 0.18.1, fonts: 37827adc41fd165f9a9234ac40f94dbad353aa69, features: '' }
+          - { app: photocraft, version: 0.23.1, fonts: b076417b5880bd4154bd22f00695b1d28c6bea83, features: '--features heif' }
+          - { app: anicraft, version: 0.3.0, fonts: b076417b5880bd4154bd22f00695b1d28c6bea83, features: '' }
+          - { app: filmcraft, version: 0.21.0, fonts: b076417b5880bd4154bd22f00695b1d28c6bea83, features: '--features filmcraft/neural-voices' }
+          - { app: vectorcraft, version: 0.24.1, fonts: b076417b5880bd4154bd22f00695b1d28c6bea83, features: '' }
+          - { app: gridcraft, version: 0.19.1, fonts: b076417b5880bd4154bd22f00695b1d28c6bea83, features: '' }
+          - { app: wordcraft, version: 0.19.1, fonts: b076417b5880bd4154bd22f00695b1d28c6bea83, features: '' }
+          - { app: deckcraft, version: 0.20.0, fonts: 37827adc41fd165f9a9234ac40f94dbad353aa69, features: '' }
+          # SoundCraft names no craft-fonts ref: the shared release workflow's default.
+          - { app: soundcraft, version: 0.20.1, fonts: bfcbf714e45a3ea8e98f88ab2b7971372a576414, features: '' }
+    env:
+      CARGO_TERM_COLOR: always
+      CARGO_INCREMENTAL: 0
+      RUST_BACKTRACE: 1
+    steps:
+      - name: Long paths
+        run: git config --global core.longpaths true
+
+      - uses: actions/checkout@v4
+        with:
+          path: registry
+
+      - uses: actions/checkout@v4
+        with:
+          repository: storytold/${{ matrix.app }}
+          ref: v${{ matrix.version }}
+          path: app
+
+      - uses: actions/checkout@v4
+        with:
+          repository: storytold/craft-fonts
+          ref: ${{ matrix.fonts }}
+          path: craft-fonts
+
+      - name: craft-i18n at the app's craft-i18n.rev, if it has one
+        shell: bash
+        run: |
+          [ -f app/craft-i18n.rev ] || exit 0
+          rev=$(tr -d '[:space:]' < app/craft-i18n.rev)
+          git init -q craft-i18n
+          git -C craft-i18n fetch -q --depth 1 https://github.com/storytold/craft-i18n "$rev"
+          git -C craft-i18n checkout -q FETCH_HEAD
+          echo "CRAFT_I18N_DIR=$GITHUB_WORKSPACE\\craft-i18n" >> "$GITHUB_ENV"
+          echo "CRAFT_I18N_REQUIRED=1" >> "$GITHUB_ENV"
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-pc-windows-msvc
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: app -> target
+          shared-key: craft-${{ matrix.app }}
+          cache-on-failure: true
+
+      - name: Build
+        shell: pwsh
+        env:
+          CRAFT_FONTS_DIR: ${{ github.workspace }}\craft-fonts
+          CRAFT_FONTS_REQUIRED: '1'
+        run: |
+          $start = Get-Date
+          & "$env:GITHUB_WORKSPACE\registry\tools\craft\build.ps1" -App ${{ matrix.app }} -Version ${{ matrix.version }} -Source "$env:GITHUB_WORKSPACE\app" -Out "$env:GITHUB_WORKSPACE\out" -Features '${{ matrix.features }}'
+          "build took $([math]::Round(((Get-Date) - $start).TotalMinutes)) min"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: craft-${{ matrix.app }}
+          path: out/*.zip
+          compression-level: 0
+
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: craft-*
+          path: dist
+          merge-multiple: true
+
+      - name: Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="craft-orkestri-$(date -u +%Y-%m-%d)"
+          src="https://github.com/${{ github.repository }}/blob/${{ github.sha }}/tools/craft"
+          {
+            echo "Windows x64 builds of the ArtCraft apps (github.com/storytold, MIT OR Apache-2.0), for Orkestri's Craft cards. Each is the app's official portable zip of that version with its two programs rebuilt from the upstream tag below with Orkestri's change: the interface colours come from the theme file Orkestri writes (ORKESTRI_THEME_FILE), read again while the app runs. Without that variable the apps look as upstream. Not signed. Not made or endorsed by ArtCraft."
+            echo
+            echo "Source: the upstream tag plus [patch.ps1]($src/patch.ps1), [orkestri_theme.rs]($src/orkestri_theme.rs) and the app's mapping in [apps/]($src/apps); built by [build.ps1]($src/build.ps1) in [build-craft.yml](https://github.com/${{ github.repository }}/blob/${{ github.sha }}/.github/workflows/build-craft.yml) (run ${{ github.run_id }})."
+            echo
+            for z in dist/*.zip; do
+              name=$(basename "$z")
+              app=${name%%-*}
+              rest=${name#*-}
+              ver=${rest%%-*}
+              echo "- $name: [storytold/$app v$ver](https://github.com/storytold/$app/tree/v$ver) + [apps/$app.rs]($src/apps/$app.rs), sha256 $(sha256sum "$z" | cut -d' ' -f1)"
+            done
+          } > notes.md
+          cat notes.md
+          gh release create "$tag" dist/*.zip --repo "${{ github.repository }}" --target "${{ github.sha }}" --title "ArtCraft apps with Orkestri's theme ($(date -u +%Y-%m-%d))" --notes-file notes.md
