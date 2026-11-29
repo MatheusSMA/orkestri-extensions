@@ -1,0 +1,56 @@
+name: build-reacut
+
+# Builds ReaCut (github.com/Xiangyu-CAS/ReaCut, MIT) for Windows x64 at the version the orkestri.reacut package
+# uses, with tools/reacut/patch.mjs (its colours from the theme file Orkestri writes), as the unpacked app
+# folder in one zip (no installer), and publishes it as a release of this repository. Run by hand
+# (Actions > build-reacut > Run workflow). Node 24 as upstream's windows.yml. Not signed.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  VERSION: 0.9.1
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: registry
+
+      - uses: actions/checkout@v4
+        with:
+          repository: Xiangyu-CAS/ReaCut
+          ref: v${{ env.VERSION }}
+          path: app
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Build
+        shell: pwsh
+        run: '& "$env:GITHUB_WORKSPACE\registry\tools\reacut\build.ps1" -Version $env:VERSION -Source "$env:GITHUB_WORKSPACE\app" -Out "$env:GITHUB_WORKSPACE\out"'
+
+      - name: Release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="reacut-orkestri-$(date -u +%Y-%m-%d)"
+          zip="out/reacut-$VERSION-orkestri-windows-x64.zip"
+          src="https://github.com/${{ github.repository }}/blob/${{ github.sha }}/tools/reacut"
+          {
+            echo "Windows x64 build of [ReaCut v$VERSION](https://github.com/Xiangyu-CAS/ReaCut/tree/v$VERSION) (Xiangyu-CAS/ReaCut, MIT), for Orkestri's ReaCut card: the app's unpacked folder (ReaCut.exe at the root of the zip, FFmpeg and FFprobe from the official v$VERSION installer), rebuilt from the upstream tag with Orkestri's change: the interface colours come from the theme file Orkestri writes (ORKESTRI_THEME_FILE), read again while the app runs. Without that variable ReaCut looks as upstream. Not signed. Not made or endorsed by ReaCut's authors."
+            echo
+            echo "Source: the upstream tag plus [patch.mjs]($src/patch.mjs) and [orkestri-theme.ts]($src/orkestri-theme.ts); built by [build.ps1]($src/build.ps1) in [build-reacut.yml](https://github.com/${{ github.repository }}/blob/${{ github.sha }}/.github/workflows/build-reacut.yml) (run ${{ github.run_id }})."
+            echo
+            echo "- $(basename "$zip"), sha256 $(sha256sum "$zip" | cut -d' ' -f1)"
+          } > notes.md
+          cat notes.md
+          gh release create "$tag" "$zip" --repo "${{ github.repository }}" --target "${{ github.sha }}" --title "ReaCut with Orkestri's theme ($(date -u +%Y-%m-%d))" --notes-file notes.md

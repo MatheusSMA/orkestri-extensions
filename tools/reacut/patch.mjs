@@ -1,0 +1,64 @@
+// Orkestri's change to ReaCut (github.com/Xiangyu-CAS/ReaCut, MIT): its interface colours come from the theme
+// file Orkestri writes (ORKESTRI_THEME_FILE, schema "craft-design-theme"), read again while the app runs.
+// Run from the root of ReaCut's checkout:  node <registry>/tools/reacut/patch.mjs
+// 1. every colour of src/**/*.css becomes `var(--ok-<rrggbbaa>, <the colour>)`: unset, the upstream colour;
+// 2. src/orkestriTheme.ts (orkestri-theme.ts with that list of colours) sets those variables from the theme,
+//    imported first by src/main.tsx;
+// 3. the main process reads the file for the window (IPC "orkestri-theme"), the preload exposes it
+//    (the renderer is sandboxed, with no file access).
+// Without ORKESTRI_THEME_FILE ReaCut looks exactly as upstream. Each source edit must match exactly once, or
+// the script stops: a new upstream tag is checked, not patched blindly.
+import { readFileSync, writeFileSync, readdirSync } from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const here = path.dirname(fileURLToPath(import.meta.url));
+
+function edit(file, old, add) {
+  const text = readFileSync(file, "utf8");
+  const count = text.split(old).length - 1;
+  if (count !== 1) throw new Error(`${file} changed upstream: '${old}' matches ${count} times, not once`);
+  writeFileSync(file, text.replace(old, () => add(old)));
+}
+
+const COLOR = /#(?:[0-9a-f]{8}|[0-9a-f]{6}|[0-9a-f]{3,4})\b|rgba?\(\s*\d+\s*,\s*\d+\s*,\s*\d+\s*(?:,\s*[\d.]+\s*)?\)/gi;
+/** A CSS colour literal as rrggbbaa. */
+function name(literal) {
+  let h;
+  if (literal.startsWith("#")) {
+    h = literal.slice(1).toLowerCase();
+    if (h.length <= 4) h = [...h].map(c => c + c).join("");
+    if (h.length === 6) h += "ff";
+  } else {
+    const [r, g, b, a = 1] = literal.match(/[\d.]+/g).map(Number);
+    h = [r, g, b, Math.round(a * 255)].map(x => x.toString(16).padStart(2, "0")).join("");
+  }
+  return h;
+}
+
+const colors = new Set();
+const sheets = readdirSync("src", { recursive: true }).filter(f => f.endsWith(".css")).map(f => path.join("src", f));
+for (const file of sheets) {
+  const css = readFileSync(file, "utf8");
+  // Only declaration values (`prop: value;`), never selectors such as `#id`, nor values with url().
+  const out = css.replace(/(:)([^;{}]*)(?=[;}])/g, (all, colon, value) =>
+    value.includes("url(") ? all : colon + value.replace(COLOR, lit => (colors.add(name(lit)), `var(--ok-${name(lit)}, ${lit})`)));
+  writeFileSync(file, out);
+}
+if (colors.size < 100) throw new Error(`only ${colors.size} colours found in ${sheets.length} stylesheets: upstream changed`);
+
+const theme = readFileSync(path.join(here, "orkestri-theme.ts"), "utf8");
+const list = "const COLORS: string[] = [];";
+if (!theme.includes(list)) throw new Error("orkestri-theme.ts lost its COLORS line");
+writeFileSync("src/orkestriTheme.ts", theme.replace(list, `const COLORS: string[] = ${JSON.stringify([...colors].sort())};`));
+
+edit("src/main.tsx", 'import App from "./App";', s => `${s}\nimport "./orkestriTheme";`);
+edit("electron/preload.ts", 'contextBridge.exposeInMainWorld("editorAPI", api);', s =>
+  `${s}\n// Orkestri's theme file (orkestri-extensions tools/reacut).\ncontextBridge.exposeInMainWorld("orkestriTheme", { read: () => ipcRenderer.invoke("orkestri-theme") });`);
+edit("electron/main.ts", '  handle("set-ui-language", (language: unknown) => {', s => `  // Orkestri's theme file (orkestri-extensions tools/reacut): its text, null when unreadable, false when unset.
+  handle("orkestri-theme", () => {
+    const file = process.env.ORKESTRI_THEME_FILE;
+    return file ? readFile(file, "utf8").catch(() => null) : false;
+  });
+${s}`);
+console.log(`patched ReaCut: ${colors.size} colours in ${sheets.length} stylesheets`);
