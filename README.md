@@ -27,6 +27,7 @@ publisher's signature match the index.
 | [`orkestri.deckcraft`](extensions/orkestri.deckcraft) | [DeckCraft](https://github.com/storytold/deckcraft) by ArtCraft (MIT or Apache-2.0), presentations, inside a card as its own window; linked terminals open it beside them (`orkestri app`) and drive it while you watch. Downloads its official portable build, pinned by sha256. Not made or endorsed by ArtCraft |
 | [`orkestri.soundcraft`](extensions/orkestri.soundcraft) | [SoundCraft](https://github.com/storytold/soundcraft) by ArtCraft (MIT or Apache-2.0), a digital audio workstation, inside a card as its own window; linked terminals open it beside them (`orkestri app`) and drive it while you watch. Downloads its official portable build, pinned by sha256. Not made or endorsed by ArtCraft |
 | [`orkestri.token-meter`](extensions/orkestri.token-meter) | Medidor de tokens: a pill over each agent terminal with its conversation's tokens, cost (Claude models at API prices) and context in use; nothing runs |
+| [`orkestri.excalidraw`](extensions/orkestri.excalidraw) | [Excalidraw](https://github.com/excalidraw/excalidraw) (MIT), the hand-drawn whiteboard, in a card as a page of the package (no server, no browser); linked terminals open it (`orkestri app`) and draw shapes, text and arrows while you watch. Not made or endorsed by Excalidraw |
 
 ## Layout
 
