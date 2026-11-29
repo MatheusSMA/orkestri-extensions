@@ -1,7 +1,7 @@
 {
-  "version": "1.0.0",
-  "package": "https://github.com/MatheusSMA/orkestri-extensions/releases/download/packages-2026-11-29-craft/orkestri.gridcraft-1.0.0.zip",
-  "size": 117664,
-  "sha256": "baa584f07e1c769f067c70c400a2aea5242939b3b35cb4b7fd457cc513ab2327",
-  "signature": "5DoLnypvBAYclEeNOAb1cHOpP8lDS0ggHJsQQWW1wnGqkvqvp+0XI7IOZ784dLNgpS+DFgRDuKjMGHiX3LmrAw=="
+  "version": "1.1.0",
+  "package": "https://github.com/MatheusSMA/orkestri-extensions/releases/download/packages-2026-11-29-craft-110/orkestri.gridcraft-1.1.0.zip",
+  "size": 117857,
+  "sha256": "4944aed423d6c075ff20848d164a4b017f4f265aaeb6017689164942c8b154ef",
+  "signature": "cfS/SRomJ7ZwJHYoSwwFe0L7g4SaHQN24vcQgALr6tUuneh6zdlPUE1wFdZ+7FzsDsEDAhwJ5KwYSrUaBfajAQ=="
 }
