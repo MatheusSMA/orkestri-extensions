@@ -121,7 +121,7 @@ pub fn changed(ctx: &egui::Context) -> bool {
     }
     ctx.request_repaint_after(Duration::from_secs(1));
     let now = generation();
-    let id = egui::Id::new("orkestri-theme-generation");
+    let id = egui::Id::unique("orkestri-theme-generation");
     let before = ctx.data_mut(|d| {
         let before = d.get_temp::<u64>(id);
         d.insert_temp(id, now);
