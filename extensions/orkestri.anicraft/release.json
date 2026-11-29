@@ -1,7 +1,7 @@
 {
-  "version": "1.2.1",
-  "package": "https://github.com/MatheusSMA/orkestri-extensions/releases/download/packages-2026-11-29-craft-views/orkestri.anicraft-1.2.1.zip",
+  "version": "1.2.2",
+  "package": "https://github.com/MatheusSMA/orkestri-extensions/releases/download/packages-2026-11-29-result-view/orkestri.anicraft-1.2.2.zip",
   "size": 132974,
-  "sha256": "402202364460e17facc3a7be8742d24b650f554ac6ee902660093aed7eafa0f1",
-  "signature": "WuD2f4+jqZ70j6CDbM/Ls9mbx5vbafTOCzPBasEqtvoJinLHT5AYcuB4Y2SEPiMDyeer5AzEq9KmBP0vfrR3Aw=="
+  "sha256": "469a7f52d164c536fccff1f3423243f877b7906eacb58e3a5422248324da1c9a",
+  "signature": "ibQk9F/bkkQ/ZNtxHrzkee6xlilKSyNaJ5PdYqDJmnTn6zSXCzYVq9nwDRDGwdVr4KACIBM5nR9AdcUon2adAw=="
 }

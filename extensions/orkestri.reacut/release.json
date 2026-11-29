@@ -1,7 +1,7 @@
 {
-  "version": "1.1.0",
-  "package": "https://github.com/MatheusSMA/orkestri-extensions/releases/download/packages-2026-11-29-uptime-orca-reacut/orkestri.reacut-1.1.0.zip",
-  "size": 11137,
-  "sha256": "faec1494189606f832b30349a59143db125b7dd3ef595f9012173f91224ac905",
-  "signature": "r3Ukmg7XpcrDp5kO0T9L0FCqkUWc4PZbin/lZp7OZiSZMjGJucp23FA4OBW5MWNv4fZL6y4jIf3irVX1snAOBg=="
+  "version": "1.2.0",
+  "package": "https://github.com/MatheusSMA/orkestri-extensions/releases/download/packages-2026-11-29-result-view/orkestri.reacut-1.2.0.zip",
+  "size": 11304,
+  "sha256": "0fc319cccf4995bc4d1fee550208e790c52f11b07893c65586cb779992e30a89",
+  "signature": "vtOsjdk7mxTwSlyl60KnWmQmjfpdkJI2tf5GcblUuorS8kOMVczPl6OlH8j3JiuW0FhoGD6BG6HWrxH0z4D1DA=="
 }

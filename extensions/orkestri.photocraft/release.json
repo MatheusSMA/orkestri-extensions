@@ -1,7 +1,7 @@
 {
-  "version": "1.2.1",
-  "package": "https://github.com/MatheusSMA/orkestri-extensions/releases/download/packages-2026-11-29-craft-views/orkestri.photocraft-1.2.1.zip",
-  "size": 138568,
-  "sha256": "bd5378cbe6480166043ef80d7d9e114deb93f8ecb851d4ba521ec90024924d59",
-  "signature": "Tu8LD2BwOzsqncM7Qy+knKim6PahJ+tnjyFiDZmkSrQA5jUL3ahT7BPAc6LFeSjSSIpzASVacqPcmrwV9LYeBw=="
+  "version": "1.2.2",
+  "package": "https://github.com/MatheusSMA/orkestri-extensions/releases/download/packages-2026-11-29-result-view/orkestri.photocraft-1.2.2.zip",
+  "size": 138603,
+  "sha256": "2364ed42284414a2cedbbf9ed017b1b7468bb607c76b2983b9814ce12b77a71b",
+  "signature": "wc3OF1cLXz7hJIpP8KFpgVAFCy95N0muDTKE+MkhE9C8KVr1Robvabk87rD9uh/tWDjNNNdulF++js0Np5vNCQ=="
 }
