@@ -30,6 +30,8 @@ publisher's signature match the index.
 | [`orkestri.excalidraw`](extensions/orkestri.excalidraw) | [Excalidraw](https://github.com/excalidraw/excalidraw) (MIT), the hand-drawn whiteboard, in a card as a page of the package (no server, no browser); linked terminals open it (`orkestri app`) and draw shapes, text and arrows while you watch. Not made or endorsed by Excalidraw |
 | [`orkestri.print3d`](extensions/orkestri.print3d) | Impressão 3D: the model a linked agent writes in the workspace's folder shown live (three.js) with its overhangs, a G-code's layers, and a Klipper/Moonraker printer (Creality K1C) with its camera; a page of the package |
 | [`orkestri.drawdb`](extensions/orkestri.drawdb) | [drawDB](https://github.com/drawdb-io/drawdb) (AGPL-3.0, v1.9.0 with a small patch shipped in the package) in a card; linked terminals import SQL and add tables and relationships while you watch. Not made or endorsed by drawDB |
+| [`orkestri.reacut`](extensions/orkestri.reacut) | [ReaCut](https://github.com/Xiangyu-CAS/ReaCut) (MIT), the AI video editor, as its own window in a card; its official Windows build unpacked into Orkestri's folder; agents use its MCP. Not made or endorsed by its author |
+| [`orkestri.voicestudio`](extensions/orkestri.voicestudio) | [VoiceStudio](https://github.com/debpalash/VoiceStudio) (AGPL-3.0), local voices, dubbing and transcription, as its own window in a card; agents call its local API. Not made or endorsed by its author |
 
 ## Layout
 
