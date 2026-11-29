@@ -1,7 +1,7 @@
 {
-  "version": "1.2.0",
-  "package": "https://github.com/MatheusSMA/orkestri-extensions/releases/download/packages-2026-11-29-craft-120/orkestri.vectorcraft-1.2.0.zip",
-  "size": 136078,
-  "sha256": "3f621e556b727119d11ac2c7d67cd5427c7fe6b3638e54da41568bcacdcf97ae",
-  "signature": "KLiRihrdg4E0Y4U/7jX2YLEWkxu5p7whe5ZpFiVF7UiJrnK8Eqf12/PYhBkcKfAmbgDD6Wz/iJFqfpk9bkIdCg=="
+  "version": "1.2.1",
+  "package": "https://github.com/MatheusSMA/orkestri-extensions/releases/download/packages-2026-11-29-craft-views/orkestri.vectorcraft-1.2.1.zip",
+  "size": 135694,
+  "sha256": "76a6d426c3511f882329f78a2245e37a4275495372d5dfa1cb05e1b01fee7fe3",
+  "signature": "KvpDYsBg4pc7uFZM4hRN2RWtXOODah7C0uZ/FoTqWpUG8sKcU1APW9SC3G8I1VdsrypdhrnNOrSJoZZRJMfEDg=="
 }
