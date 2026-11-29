@@ -1,13 +1,14 @@
 // Orkestri's change to ReaCut (github.com/Xiangyu-CAS/ReaCut, MIT): its interface colours come from the theme
-// file Orkestri writes (ORKESTRI_THEME_FILE, schema "craft-design-theme"), read again while the app runs.
+// file Orkestri writes (ORKESTRI_THEME_FILE, schema "craft-design-theme"), read again while the app runs, and
+// ORKESTRI_VIEW_FILE ("result" or "tools") switches it live to the program monitor alone.
 // Run from the root of ReaCut's checkout:  node <registry>/tools/reacut/patch.mjs
 // 1. every colour of src/**/*.css becomes `var(--ok-<rrggbbaa>, <the colour>)`: unset, the upstream colour;
 // 2. src/orkestriTheme.ts (orkestri-theme.ts with that list of colours) sets those variables from the theme,
-//    imported first by src/main.tsx;
-// 3. the main process reads the file for the window (IPC "orkestri-theme"), the preload exposes it
+//    imported first by src/main.tsx, with src/orkestriView.ts (orkestri-view.ts, the "result" view);
+// 3. the main process reads both files for the window (IPC "orkestri-file"), the preload exposes it
 //    (the renderer is sandboxed, with no file access).
-// Without ORKESTRI_THEME_FILE ReaCut looks exactly as upstream. Each source edit must match exactly once, or
-// the script stops: a new upstream tag is checked, not patched blindly.
+// Without the two variables ReaCut looks and behaves exactly as upstream. Each source edit must match exactly
+// once, or the script stops: a new upstream tag is checked, not patched blindly.
 import { readFileSync, writeFileSync, readdirSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -51,14 +52,16 @@ const theme = readFileSync(path.join(here, "orkestri-theme.ts"), "utf8");
 const list = "const COLORS: string[] = [];";
 if (!theme.includes(list)) throw new Error("orkestri-theme.ts lost its COLORS line");
 writeFileSync("src/orkestriTheme.ts", theme.replace(list, `const COLORS: string[] = ${JSON.stringify([...colors].sort())};`));
+writeFileSync("src/orkestriView.ts", readFileSync(path.join(here, "orkestri-view.ts"), "utf8"));
 
-edit("src/main.tsx", 'import App from "./App";', s => `${s}\nimport "./orkestriTheme";`);
+edit("src/main.tsx", 'import App from "./App";', s => `${s}\nimport "./orkestriTheme";\nimport "./orkestriView";`);
 edit("electron/preload.ts", 'contextBridge.exposeInMainWorld("editorAPI", api);', s =>
-  `${s}\n// Orkestri's theme file (orkestri-extensions tools/reacut).\ncontextBridge.exposeInMainWorld("orkestriTheme", { read: () => ipcRenderer.invoke("orkestri-theme") });`);
-edit("electron/main.ts", '  handle("set-ui-language", (language: unknown) => {', s => `  // Orkestri's theme file (orkestri-extensions tools/reacut): its text, null when unreadable, false when unset.
-  handle("orkestri-theme", () => {
-    const file = process.env.ORKESTRI_THEME_FILE;
-    return file ? readFile(file, "utf8").catch(() => null) : false;
+  `${s}\n// Orkestri's theme and view files (orkestri-extensions tools/reacut).\ncontextBridge.exposeInMainWorld("orkestri", { read: (kind: string) => ipcRenderer.invoke("orkestri-file", kind) });`);
+edit("electron/main.ts", '  handle("set-ui-language", (language: unknown) => {', s => `  // Orkestri's theme and view files (orkestri-extensions tools/reacut): the text, "" when the file doesn't
+  // exist, null when it can't be read, false when its variable is unset.
+  handle("orkestri-file", (kind: unknown) => {
+    const file = kind === "theme" ? process.env.ORKESTRI_THEME_FILE : kind === "view" ? process.env.ORKESTRI_VIEW_FILE : undefined;
+    return file ? readFile(file, "utf8").catch(e => (e?.code === "ENOENT" ? "" : null)) : false;
   });
 ${s}`);
 console.log(`patched ReaCut: ${colors.size} colours in ${sheets.length} stylesheets`);

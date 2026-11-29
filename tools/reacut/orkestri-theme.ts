@@ -2,7 +2,7 @@
 //
 // patch.mjs rewrote every colour of ReaCut's stylesheets as `var(--ok-<rrggbbaa>, <the colour>)` and put
 // their list in COLORS. When ORKESTRI_THEME_FILE names a "craft-design-theme" JSON file, the main process
-// hands its text over (IPC "orkestri-theme", polled once a second) and each of those variables gets the
+// hands its text over (IPC "orkestri-file", polled once a second) and each of those variables gets the
 // colour's place in Orkestri's palette: greys by lightness onto background..panel..raised..border..muted..
 // text, tinted colours towards the accent or status colour of their hue. Without the variable no
 // variable is set and ReaCut looks exactly as upstream; a file that can't be read keeps the last theme.
@@ -73,10 +73,10 @@ function apply(p: Palette) {
   root.colorScheme = 0.2126 * r + 0.7152 * g + 0.0722 * b < 128 ? "dark" : "light";
 }
 
-const read = (globalThis as any).orkestriTheme?.read as undefined | (() => Promise<string | null | false>);
+const read = (globalThis as any).orkestri?.read as undefined | ((kind: string) => Promise<string | null | false>);
 let last: string | undefined;
 async function tick() {
-  const text = await read!().catch(() => null);
+  const text = await read!("theme").catch(() => null);
   if (text === false) return; // ORKESTRI_THEME_FILE unset: upstream look.
   const p = text && text !== last ? parse(text) : undefined;
   if (p) {
