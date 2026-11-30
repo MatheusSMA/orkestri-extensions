@@ -1,7 +1,7 @@
 {
-  "version": "1.2.5",
-  "package": "https://github.com/MatheusSMA/orkestri-extensions/releases/download/packages-2026-11-30-craft-scale-all/orkestri.deckcraft-1.2.5.zip",
-  "size": 114705,
-  "sha256": "68bc3bb557caddd7355f7a409970a6f23a0d4ceb26edc7d8d90204c333f54a32",
-  "signature": "53M58Jfy168PlH5ZhGxRv8QiXB6mTs5BoTqZDFFLpn2mAhTHDXcY2RhdyOpOHt9t1l4o+JD23RduLFN5PdJuDg=="
+  "version": "1.2.6",
+  "package": "https://github.com/MatheusSMA/orkestri-extensions/releases/download/packages-2026-11-30-zoom-four/orkestri.deckcraft-1.2.6.zip",
+  "size": 114757,
+  "sha256": "93ec8567ed95aed22b58a5f023777337123a8185ff9567d4535f299e282c7ca8",
+  "signature": "roptpQozAFCQy3Xl2jKD3L+U6PscZrEA3jaYV9IlQX0UHO1jpl7RWS0APjVrKydsgg3KzmZxv7arbCfX3koEAg=="
 }

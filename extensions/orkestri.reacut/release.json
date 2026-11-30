@@ -1,7 +1,7 @@
 {
-  "version": "1.2.0",
-  "package": "https://github.com/MatheusSMA/orkestri-extensions/releases/download/packages-2026-11-29-result-view/orkestri.reacut-1.2.0.zip",
-  "size": 11304,
-  "sha256": "0fc319cccf4995bc4d1fee550208e790c52f11b07893c65586cb779992e30a89",
-  "signature": "vtOsjdk7mxTwSlyl60KnWmQmjfpdkJI2tf5GcblUuorS8kOMVczPl6OlH8j3JiuW0FhoGD6BG6HWrxH0z4D1DA=="
+  "version": "1.3.0",
+  "package": "https://github.com/MatheusSMA/orkestri-extensions/releases/download/packages-2026-11-30-zoom-four/orkestri.reacut-1.3.0.zip",
+  "size": 11787,
+  "sha256": "4ff31b83dae8e6eed2698ee0d14ab00511f63de461f4f132e493581cc8871e19",
+  "signature": "ZlR5cuFKSnjK57Jk5u2KXeTUJTozJ4T+LA3HLK+BZj6L7iQJBIb1Qn+cZCOpeppxT5MTIRgMKExOA1dtzkRDDw=="
 }
