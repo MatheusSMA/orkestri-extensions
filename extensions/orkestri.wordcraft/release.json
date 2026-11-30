@@ -1,7 +1,7 @@
 {
-  "version": "1.2.4",
-  "package": "https://github.com/MatheusSMA/orkestri-extensions/releases/download/packages-2026-11-30-craft-scale/orkestri.wordcraft-1.2.4.zip",
-  "size": 120099,
-  "sha256": "98abb26d86ab600103935e51fa1408741e1a167b1f7c56763cd910e61075cbd8",
-  "signature": "cDftEX3ZYqXAkp5i1lqhdqD0r92jgPzJX63CAHk8GFy3ToVfdSnWJ5Ts0B46weQyX6oIT4iao/0vLUiJsYAKCw=="
+  "version": "1.2.5",
+  "package": "https://github.com/MatheusSMA/orkestri-extensions/releases/download/packages-2026-11-30-craft-scale-all/orkestri.wordcraft-1.2.5.zip",
+  "size": 120113,
+  "sha256": "71e61302fc5bbe70c8c94e7a3a2b121feffa9df485fe8a4972be6342b498fc29",
+  "signature": "zd508NwZsidnNNlwz+u4Se4EKDU0W+sjVfviJXZ6ncsIvcODgD2l4JOHS2itSSWexdyRZPr5jQDWvhoVGFgsAA=="
 }
