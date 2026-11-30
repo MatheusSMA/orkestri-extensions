@@ -1,7 +1,7 @@
 {
-  "version": "1.2.3",
-  "package": "https://github.com/MatheusSMA/orkestri-extensions/releases/download/packages-2026-11-30-craft-key/orkestri.filmcraft-1.2.3.zip",
+  "version": "1.2.4",
+  "package": "https://github.com/MatheusSMA/orkestri-extensions/releases/download/packages-2026-11-30-craft-scale/orkestri.filmcraft-1.2.4.zip",
   "size": 141907,
-  "sha256": "73407665eadd661262c4e110ee47b2aec473f8c61569d0576df2ada0962b383f",
-  "signature": "ljhvEK1dHZuBn4VRuGRxAEUIFu/yLHaHCRQ2J6qiEbzpQn+L5UQg8rWg8M8yAJgf8xT8vESoiIxRz3LPmWxXDw=="
+  "sha256": "3af379768905cbb74ec2961a7c43224fe15e1ec85ab3d396a6b41b030064b903",
+  "signature": "02PksjY8F9HWT2RNNO1xNHs+WRSOiEUTEZUw551kkWDsnlLGFMf8hzOFPfUq1EFuA8IB2up/hJZLgtYFmBAiDw=="
 }

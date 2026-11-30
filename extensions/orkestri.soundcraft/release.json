@@ -1,7 +1,7 @@
 {
-  "version": "1.2.3",
-  "package": "https://github.com/MatheusSMA/orkestri-extensions/releases/download/packages-2026-11-30-craft-key/orkestri.soundcraft-1.2.3.zip",
-  "size": 130186,
-  "sha256": "688fea63fb53176fd59894d31303ddc9240e55699460880c32f58f6f824b597a",
-  "signature": "gWh7A1tc7+zDHbvtedCgWRuurzjb1w1FtP/iBM9jns5Y4xMPnC30XCU88RCJG5fcxmqKow1vnyJtoV2b8PwGDA=="
+  "version": "1.2.4",
+  "package": "https://github.com/MatheusSMA/orkestri-extensions/releases/download/packages-2026-11-30-craft-scale/orkestri.soundcraft-1.2.4.zip",
+  "size": 130187,
+  "sha256": "b1435adc8b087a3a815bf86cf56c3a3abfb64c1c4027d98d88fbefc3e6b427bc",
+  "signature": "lGDNqkDLS3FJEaVXYRPBI21zz1n3N679lR5D92I8Dw4zp7VgQXA+MdyErxK8QSyh7wfDHR4TYX7qR9mWTeC1DA=="
 }
