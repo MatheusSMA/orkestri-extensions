@@ -130,6 +130,24 @@ pub fn changed(ctx: &egui::Context) -> bool {
     before.is_some_and(|before| before != now)
 }
 
+/// The interface size Orkestri wants (ORKESTRI_SCALE_FILE: a multiple of the monitor's own, such as
+/// "1.25", written as the canvas zooms), read at most four times a second; None without the variable or
+/// a number in the file. While the variable is set the app is woken that often to look.
+pub fn scale(ctx: &egui::Context) -> Option<f32> {
+    static FILE: OnceLock<Option<std::path::PathBuf>> = OnceLock::new();
+    static LAST: Mutex<(Option<Instant>, Option<f32>)> = Mutex::new((None, None));
+    let path = FILE.get_or_init(|| std::env::var_os("ORKESTRI_SCALE_FILE").filter(|p| !p.is_empty()).map(Into::into)).as_ref()?;
+    ctx.request_repaint_after(Duration::from_millis(250));
+    let mut last = LAST.lock().unwrap_or_else(|e| e.into_inner());
+    if last.0.is_none_or(|at| at.elapsed() >= Duration::from_millis(250)) {
+        last.0 = Some(Instant::now());
+        if let Some(v) = std::fs::read_to_string(path).ok().and_then(|t| t.trim().parse::<f32>().ok()).filter(|v| v.is_finite() && *v > 0.0) {
+            last.1 = Some(v.clamp(0.25, 4.0));
+        }
+    }
+    last.1
+}
+
 fn hex(s: &str) -> Option<Color32> {
     let s = s.strip_prefix('#')?;
     let b = |i: usize| u8::from_str_radix(s.get(i..i + 2)?, 16).ok();

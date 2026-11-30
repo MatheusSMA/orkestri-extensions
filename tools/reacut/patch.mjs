@@ -1,6 +1,7 @@
 // Orkestri's change to ReaCut (github.com/Xiangyu-CAS/ReaCut, MIT): its interface colours come from the theme
 // file Orkestri writes (ORKESTRI_THEME_FILE, schema "craft-design-theme"), read again while the app runs, and
-// ORKESTRI_VIEW_FILE ("result" or "tools") switches it live to the program monitor alone.
+// ORKESTRI_VIEW_FILE ("result" or "tools") switches it live to the program monitor alone, and
+// ORKESTRI_SCALE_FILE (a number) sets its windows' zoom as Orkestri's canvas zooms.
 // Run from the root of ReaCut's checkout:  node <registry>/tools/reacut/patch.mjs
 // 1. every colour of src/**/*.css becomes `var(--ok-<rrggbbaa>, <the colour>)`: unset, the upstream colour;
 // 2. src/orkestriTheme.ts (orkestri-theme.ts with that list of colours) sets those variables from the theme,
@@ -63,5 +64,14 @@ edit("electron/main.ts", '  handle("set-ui-language", (language: unknown) => {',
     const file = kind === "theme" ? process.env.ORKESTRI_THEME_FILE : kind === "view" ? process.env.ORKESTRI_VIEW_FILE : undefined;
     return file ? readFile(file, "utf8").catch(e => (e?.code === "ENOENT" ? "" : null)) : false;
   });
+  // Orkestri's interface size (ORKESTRI_SCALE_FILE: a multiple of the monitor's own, such as "1.25", written
+  // as the canvas zooms), read four times a second into every window's zoom.
+  const orkestriScale = process.env.ORKESTRI_SCALE_FILE;
+  if (orkestriScale) setInterval(() => void readFile(orkestriScale, "utf8").then(text => {
+    const zoom = Number(text.trim());
+    if (!(zoom > 0)) return;
+    const want = Math.min(4, Math.max(0.25, zoom));
+    for (const w of BrowserWindow.getAllWindows()) if (Math.abs(w.webContents.getZoomFactor() - want) > 0.001) w.webContents.setZoomFactor(want);
+  }, () => {}), 250);
 ${s}`);
 console.log(`patched ReaCut: ${colors.size} colours in ${sheets.length} stylesheets`);

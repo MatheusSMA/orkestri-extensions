@@ -9,6 +9,10 @@ name: build-craft
 
 on:
   workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag (default craft-orkestri-<UTC date>)
+        required: false
 
 permissions:
   contents: write
@@ -106,8 +110,9 @@ jobs:
       - name: Release
         env:
           GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
         run: |
-          tag="craft-orkestri-$(date -u +%Y-%m-%d)"
+          tag="${TAG:-craft-orkestri-$(date -u +%Y-%m-%d)}"
           src="https://github.com/${{ github.repository }}/blob/${{ github.sha }}/tools/craft"
           {
             echo "Windows x64 builds of the ArtCraft apps (github.com/storytold, MIT OR Apache-2.0), for Orkestri's Craft cards. Each is the app's official portable zip of that version with its two programs rebuilt from the upstream tag below with Orkestri's change: the interface colours come from the theme file Orkestri writes (ORKESTRI_THEME_FILE), read again while the app runs. Without that variable the apps look as upstream. Not signed. Not made or endorsed by ArtCraft."

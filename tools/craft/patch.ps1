@@ -7,8 +7,10 @@
 #    (the theme file's colours, checked again at most once a second);
 # 2. appends apps/<app>.rs to theme.rs: the mapping of those colours onto the app's own Tokens;
 # 3. makes the app's token constructors return their tokens through that mapping;
-# 4. in the app's per-frame code, applies its look again when the theme file changed.
-# Without ORKESTRI_THEME_FILE, or with a file that can't be read, the app looks exactly as upstream.
+# 4. in the app's per-frame code, applies its look again when the theme file changed;
+# 5. DeckCraft, SoundCraft and AniCraft (no way to size them from outside): their interface size follows
+#    ORKESTRI_SCALE_FILE (`theme::orkestri::scale`), which Orkestri writes as the canvas zooms.
+# Without ORKESTRI_THEME_FILE (or ORKESTRI_SCALE_FILE), or with a file that can't be read, the app looks exactly as upstream.
 # Each change must match exactly once, or the script stops: a new upstream tag is checked, not patched blindly.
 param([Parameter(Mandatory = $true)] [string]$App)
 $ErrorActionPreference = 'Stop'
@@ -58,8 +60,14 @@ let palette = self.prefs.palette(self.system_look);
             return;
         }
 "@
+        # Orkestri's interface size, over the preferences' (set once at start by apply_prefs).
         Edit-Source 'src\app.rs' 'fn ui(&mut self, ui: &mut egui::Ui, frame: &mut eframe::Frame) {' @"
 fn ui(&mut self, ui: &mut egui::Ui, frame: &mut eframe::Frame) {
+        if let Some(z) = theme::orkestri::scale(ui.ctx()) {
+            if (ui.ctx().zoom_factor() - z).abs() > 1e-3 {
+                ui.ctx().set_zoom_factor(z);
+            }
+        }
         if theme::orkestri::changed(ui.ctx()) {
             let ctx = ui.ctx().clone();
             self.apply_theme(&ctx);
@@ -89,11 +97,15 @@ fn ui(&mut self, ui: &mut egui::Ui, frame: &mut eframe::Frame) {
         Wrap-Constructor $theme 'pub fn light() -> Self {' 'light' '' '.orkestri()'
         Wrap-Constructor $theme 'pub fn dark() -> Self {' 'dark' '' '.orkestri()'
         Edit-Source "$ui\app\frame.rs" 'if self.restyle {' "if $hook | self.restyle {"
+        # Orkestri's interface size, over Settings' interface scale.
+        Edit-Source "$ui\app\frame.rs" 'let scale = self.ui.ui_scale.clamp(0.5, 3.0);' 'let scale = theme::orkestri::scale(ctx).unwrap_or(self.ui.ui_scale).clamp(0.5, 3.0);'
     }
     'soundcraft' {
         # Tokens::current() is read many times a frame: a copy kept until the palette or the theme changes.
         Edit-Source $theme 'if is_light() { Self::LIGHT } else { Self::DARK }' 'Self::current_orkestri()'
         Edit-Source "$ui\app.rs" 'if self.theme_applied != Some(light) || theme::is_light() != light {' "if $hook | (self.theme_applied != Some(light)) || theme::is_light() != light {"
+        # Orkestri's interface size, over Settings' interface scale (and past its 0.75..1.5).
+        Edit-Source "$ui\panels\extra_windows.rs" 'let want = (app.extra.ui_scale.clamp(0.75, 1.5), reduce);' 'let want = (crate::theme::orkestri::scale(ctx).map_or(app.extra.ui_scale.clamp(0.75, 1.5), |z| z.clamp(0.5, 3.0)), reduce);'
     }
     default { throw "unknown app: $App" }
 }

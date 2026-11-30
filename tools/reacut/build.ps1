@@ -45,6 +45,7 @@ Invoke-Native 'npm run build' { npm run build }
 foreach ($built in 'dist-electron\main.cjs', 'dist-electron\preload.cjs') {
     if (-not (Select-String -Quiet -SimpleMatch 'orkestri-file' $built)) { throw "$built lacks Orkestri's theme" }
 }
+if (-not (Select-String -Quiet -SimpleMatch 'ORKESTRI_SCALE_FILE' 'dist-electron\main.cjs')) { throw "main.cjs lacks Orkestri's interface size" }
 if (-not (Select-String -Quiet -SimpleMatch '--ok-' (Get-ChildItem dist\assets\*.css))) { throw "dist CSS lacks Orkestri's variables" }
 if (-not (Select-String -Quiet -SimpleMatch 'orkestri-waiting' (Get-ChildItem dist\assets\*.js))) { throw "dist JS lacks Orkestri's result view" }
 Invoke-Native 'electron-builder' { npx electron-builder --win dir --x64 --config.electronDist=node_modules/electron/dist --publish never }
