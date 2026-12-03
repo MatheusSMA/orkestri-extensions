@@ -1,0 +1,57 @@
+{
+  "id": "ht-yarll.marble-atrium",
+  "name": "Marble Atrium",
+  "version": "1.0.0",
+  "publisher": "ht-yarll",
+  "description": "A light theme of polished stone: marble white surfaces, travertine panels, warm stone rims and deep charcoal ink.",
+  "minAppVersion": "0.1.3",
+  "icon": "icon.png",
+  "kinds": [
+    "contributions"
+  ],
+  "permissions": [],
+  "agents": false,
+  "contributes": {
+    "themes": [
+      {
+        "id": "marble-atrium",
+        "label": "Marble Atrium",
+        "base": "light",
+        "colors": {
+          "background": "#F5F0E6",
+          "canvas_bg": "#F5F0E6",
+          "grid_line": "#7A746B1a",
+          "paper": "#F5F0E6",
+          "bg": "#F5F0E6",
+          "bg_elevated": "#D9D1C5",
+          "bg_hover": "#2E2B280f",
+          "bg_active": "#2E2B281a",
+          "glass_rgb": "#F5F0E6",
+          "fg": "#2E2B28",
+          "fg_muted": "#2E2B28d9",
+          "fg_subtle": "#2E2B28c4",
+          "icon": "#2E2B28e6",
+          "icon_soft": "#2E2B28d9",
+          "icon_softer": "#2E2B28c4",
+          "accent": "#7A746B",
+          "accent_soft": "#7A746B26",
+          "accent_text": "#2E2B28",
+          "border": "#B8AEA266",
+          "border_strong": "#B8AEA2",
+          "rope": "#7A746B",
+          "sidebar_bg": "#D9D1C5cc",
+          "sidebar_fg": "#2E2B28",
+          "sidebar_hover": "#2E2B280f",
+          "sidebar_active": "#7A746B33",
+          "sidebar_border": "#B8AEA266",
+          "terminal_paper": "#F5F0E6",
+          "note_paper": "#D9D1C5",
+          "note_ink": "#2E2B28",
+          "destructive": "#B3261E",
+          "warning": "#8A5300",
+          "success": "#2E7D32"
+        }
+      }
+    ]
+  }
+}
