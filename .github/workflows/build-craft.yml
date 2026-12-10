@@ -26,7 +26,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { app: figcraft, version: 0.18.1, fonts: 37827adc41fd165f9a9234ac40f94dbad353aa69, features: '' }
+          - { app: figcraft, version: 0.20.0, fonts: 37827adc41fd165f9a9234ac40f94dbad353aa69, features: '' }
           - { app: photocraft, version: 0.23.1, fonts: b076417b5880bd4154bd22f00695b1d28c6bea83, features: '--features heif' }
           - { app: anicraft, version: 0.3.0, fonts: b076417b5880bd4154bd22f00695b1d28c6bea83, features: '' }
           - { app: filmcraft, version: 0.21.0, fonts: b076417b5880bd4154bd22f00695b1d28c6bea83, features: '--features filmcraft/neural-voices' }
