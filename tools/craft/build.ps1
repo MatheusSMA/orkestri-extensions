@@ -3,7 +3,7 @@
 # <app>-<version>-orkestri-windows-x64-portable.zip: the app's official portable zip of that version (same
 # folders, licences and portable marker) with its two programs replaced by these. Run by
 # .github/workflows/build-craft.yml; locally:
-#   pwsh tools/craft/build.ps1 -App figcraft -Version 0.18.1 -Source <checkout at v0.18.1> -Out <folder>
+#   pwsh tools/craft/build.ps1 -App figcraft -Version 0.20.0 -Source <checkout at v0.20.0> -Out <folder>
 # Needs Rust stable with the x86_64-pc-windows-msvc target, and CRAFT_FONTS_DIR (storytold/craft-fonts at
 # the ref the app's release workflow pins) as the official build.
 param(
