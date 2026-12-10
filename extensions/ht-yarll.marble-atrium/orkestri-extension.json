@@ -1,9 +1,9 @@
 {
   "id": "ht-yarll.marble-atrium",
   "name": "Marble Atrium",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "publisher": "ht-yarll",
-  "description": "A light theme of polished stone: marble white surfaces, travertine panels, warm stone rims and deep charcoal ink.",
+  "description": "Polished stone in light and dark: marble white and travertine by day, deep charcoal with marble-white ink by night, warm stone rims in both.",
   "minAppVersion": "0.1.3",
   "icon": "icon.png",
   "kinds": [
@@ -47,9 +47,51 @@
           "terminal_paper": "#F5F0E6",
           "note_paper": "#D9D1C5",
           "note_ink": "#2E2B28",
-          "destructive": "#B3261E",
-          "warning": "#8A5300",
-          "success": "#2E7D32"
+          "destructive": "#9A1F18",
+          "warning": "#6E4200",
+          "success": "#1F5A23"
+        }
+      },
+      {
+        "id": "marble-atrium-dark",
+        "label": "Marble Atrium Dark",
+        "base": "dark",
+        "colors": {
+          "background": "#24221F",
+          "canvas_bg": "#2E2B28",
+          "grid_line": "#B8AEA21f",
+          "paper": "#24221F",
+          "bg": "#34312D",
+          "bg_elevated": "#3D3935",
+          "bg_hover": "#F5F0E60f",
+          "bg_active": "#F5F0E61a",
+          "glass_rgb": "#34312D",
+          "glass_highlight": "#F5F0E624",
+          "fg": "#F5F0E6",
+          "fg_muted": "#F5F0E6c7",
+          "fg_subtle": "#F5F0E6b8",
+          "icon": "#F5F0E6e6",
+          "icon_soft": "#F5F0E6d1",
+          "icon_softer": "#F5F0E6bd",
+          "accent": "#7A746B",
+          "accent_soft": "#B8AEA226",
+          "accent_text": "#D9D1C5",
+          "destructive": "#F5B3AB",
+          "warning": "#EBC889",
+          "success": "#A8D5A2",
+          "border": "#B8AEA240",
+          "border_strong": "#B8AEA266",
+          "rope": "#B8AEA2",
+          "link_active": "#D9D1C5",
+          "sidebar_bg": "#24221Fcc",
+          "sidebar_fg": "#F5F0E6",
+          "sidebar_hover": "#F5F0E60f",
+          "sidebar_active": "#7A746B59",
+          "sidebar_border": "#F5F0E61a",
+          "terminal_paper": "#24221F",
+          "card_rim": "#B8AEA22e",
+          "note_paper": "#D9D1C5",
+          "note_ink": "#2E2B28"
         }
       }
     ]
