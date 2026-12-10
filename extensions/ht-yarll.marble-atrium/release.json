@@ -1,7 +1,7 @@
 {
-  "version": "1.0.0",
-  "package": "https://github.com/ht-yarll/orkestri-extensions/releases/download/marble-atrium-1.0.0/ht-yarll.marble-atrium-1.0.0.zip",
-  "size": 2084,
-  "sha256": "77a6415d4549271b8c7974258f8d0c40b8bd3de4f4c80a86cd761284a33a80b4",
-  "signature": "2CmJ/Nufk02oqFVfvgjdKeA2r2Ncczy5s6PUleIYZSCv23AFqAiup8K+Jtn0V7Uw2seGrk4TTpV270rG3o3MAQ=="
+  "version": "1.1.0",
+  "package": "https://github.com/ht-yarll/orkestri-extensions/releases/download/marble-atrium-1.1.0/ht-yarll.marble-atrium-1.1.0.zip",
+  "size": 2724,
+  "sha256": "5041d979ef1349042c59f117ddbd762609164c90cf72d991a445b988e4395198",
+  "signature": "QIv9atlBftNbhao5C2ddnlBHqxN1GjtBKb/M41NHY7kqTCfIAX8lI4ERuUbUkCyRqFU6hkNniaA+IlcxvWZPDA=="
 }
