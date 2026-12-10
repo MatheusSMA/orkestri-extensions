@@ -1,12 +1,32 @@
 {
   "version": 1,
   "publishers": {
+    "ht-yarll": {
+      "key": "z3BQM56THv00t9kqy/+5+T5pznIetMbkPjsPFTUb0rI=",
+      "github": "ht-yarll"
+    },
     "orkestri": {
       "key": "9cKViciauT8UUD+UUrn0i+60PxJ2hEs2vzJcWipMrIk=",
       "github": "MatheusSMA"
     }
   },
   "extensions": [
+    {
+      "id": "ht-yarll.marble-atrium",
+      "name": "Marble Atrium",
+      "version": "1.0.0",
+      "publisher": "ht-yarll",
+      "description": "A light theme of polished stone: marble white surfaces, travertine panels, warm stone rims and deep charcoal ink.",
+      "kinds": [
+        "contributions"
+      ],
+      "permissions": [],
+      "package": "https://github.com/ht-yarll/orkestri-extensions/releases/download/marble-atrium-1.0.0/ht-yarll.marble-atrium-1.0.0.zip",
+      "size": 2084,
+      "sha256": "77a6415d4549271b8c7974258f8d0c40b8bd3de4f4c80a86cd761284a33a80b4",
+      "signature": "2CmJ/Nufk02oqFVfvgjdKeA2r2Ncczy5s6PUleIYZSCv23AFqAiup8K+Jtn0V7Uw2seGrk4TTpV270rG3o3MAQ==",
+      "icon": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAYAAADDPmHLAAADk0lEQVR42u2dPU4DQQxGfRykSLkYbaochwNQcwEOQMkFqGmog1IEQSSS3WRsfx6/kdzBxuvvza9ndsycytfnx2Gtvb+9Hm75Pw9T88VUy4zBruRLWdERfrwvCI8vfiAQ7Fq+SNZ8hI/1hVov7EukpYiP8Fq+hAFAsDV9YREHXw4u4hPsWr5MKz7CL/flbgCoabV9uVl8gj2PL6sAINjz+bIYAAI+5/jnqvgEe35f5Nf6ET4oa9g54NvNQ1sQfwDoJPxR8GvWLmU880suEXwpELNVChkARr3gCLGVoAjZL1BZ/EjBo4GI6n7K7PZREtsTiuhxh6nW+oqC3wtExqDTVMSfUfA1QKTtFMoQv6PYqjMOo//uDYQbAPvdIzbQAAAAAAAAHE4dez0Y0bQBOA3IzevBiKYLwJ9dwl4PRjRNAM7XG9KOfL88P2G/LGsRLi0XgOixAPx7RiArc4Xo8S2ACwC3rmEjehwAFw+JZOWsET0GgGsaAQBdgOaOlVNgjr9zyar8nexn5gBgXgDcWoCIzQsAEHRIFAAAAAAmA2CNPrJfBQEAAAAAAAAAAAAArWkgAAAAAAAAAAAAAAAAADALAAAAAIBWAJALAAAAIBsIAK0BYAwAAGwJY08gALQGwBsCAJj8XAAATACAJwQAUOBoGGMAAHBrBQCg0PFwDwgAoNiHIgFAHwD3L4SMhAAAYiCwzExUJwBUr5ljFtAQALfPxI1sBWbsAhQhsOxsVLcxgBoElp2MYBAIAO0AUGoFLDsZ0bUFUIHAFDJSXbsABQhMISHReQyQDQHrAACguV+90ywgEwKZewO7TwNb3Bu45mU7rgO0uDl06csCAAC0XAlscXn0kpftvBQcCYGpZKUAIAcC1gEAQHOvGtnAGAhkWoDzlwWAGAhMdasSAAAAAARAYFkLEFwUte7SKC+NuDkUAHJWoBB9/bVxHhrRAgBAzhIkot92ceRojWgBAMDnB/a7R2ygeUEAAADg08wgGgBgTgCMhAAAAAAAAMDBEK04APf+AKIVAeBYRgCw3TxggTYCADsVAKhnw2o/ANACAAAAaG4NV/2y1iy+/AsAQW8GwDkEBH1+X+y8EHQAoP/v2vz/hoCgN6z9AFDH3Gq/WlcAiMG1Xw0Can+S+AoQUPvH+2JrCwFv2PQrQAAADuf/7i2IX9MXG1kIeGPxvSFA/ALie4GA+ON8sYyC+Lm+mGpB/LG+eOn0DR698pw37qyrAAAAAElFTkSuQmCC"
+    },
     {
       "id": "orkestri.alacritty",
       "name": "Alacritty",
