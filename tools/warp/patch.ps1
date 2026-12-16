@@ -14,6 +14,8 @@
 # 6. with WARP_DATA_ROOT set, Warp never restores its last session at start: a card's Warp opens on the folder
 #    Orkestri gives it (WARP_INITIAL_WORKING_DIR, which the shell's start-up script goes to), as a native terminal
 #    opens there, also after the card's "Mudar pasta" (Orkestri BUGS #101; a restored session kept its old folder).
+# 7. with WARP_DATA_ROOT set, Warp draws no minimize, maximize and close buttons of its own: the card is its window
+#    (Orkestri BUGS #569: the tab bar stays shown, without them).
 # Each change must match exactly once, or the script stops: a new upstream commit is checked, not patched blindly.
 $ErrorActionPreference = 'Stop'
 function Edit-Source([string]$File, [string]$Pattern, [string]$Replacement) {
@@ -56,4 +58,5 @@ $orkestriPath = @'
 '@
 Edit-Source 'crates\warp_terminal\src\local_tty\windows\environment.rs' '(    add_local_machine_env\(&mut env\);\r?\n    add_user_env\(&mut env\);\r?\n)(\r?\n    env\.insert\()' ('$1' + $orkestriPath + '$2')
 Edit-Source 'app\src\root_view.rs' 'if \*GeneralSettings::as_ref\(ctx\)\.restore_session \{' "if *GeneralSettings::as_ref(ctx).restore_session && !$inCard {"
+Edit-Source 'app\src\util\traffic_lights.rs' '(pub fn traffic_light_data\(ctx: &AppContext, window_id: WindowId\) -> Option<TrafficLightData> \{\r?\n)' ('$1' + "    if $inCard {`n        return None;`n    }`n")
 Write-Output 'patched'

@@ -53,7 +53,7 @@ Built by Orkestri from warpdotdev/warp's AGPL source; not made or endorsed by Wa
   the single-instance lock and pipe are named after it, and ``WARP_DATA_ROOT``, when set, holds Warp's data, config,
   state and cache folders and its private preferences (a file instead of the registry), and Warp then does not
   register itself to start at login nor as the handler of ``warposs://`` links, nor restore its last session (it opens
-  on the folder ``WARP_INITIAL_WORKING_DIR`` names); and a new session's PATH starts with the folder of
+  on the folder ``WARP_INITIAL_WORKING_DIR`` names, nor draw its own minimize, maximize and close buttons); and a new session's PATH starts with the folder of
   ``ORKESTRI_CLI``. Nothing else is changed.
 - Third-party licences: ``resources/THIRD_PARTY_LICENSES.txt``, ``LICENSE-WINDOWS-TERMINAL`` (ConPTY, OpenConsole),
   ``LICENSE-DXC`` (DirectX Shader Compiler).
