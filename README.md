@@ -33,6 +33,10 @@ publisher's signature match the index.
 | [`orkestri.drawdb`](extensions/orkestri.drawdb) | [drawDB](https://github.com/drawdb-io/drawdb) (AGPL-3.0, v1.9.0 with a small patch shipped in the package) in a card; linked terminals import SQL and add tables and relationships while you watch. Not made or endorsed by drawDB |
 | [`orkestri.reacut`](extensions/orkestri.reacut) | [ReaCut](https://github.com/Xiangyu-CAS/ReaCut) (MIT), the AI video editor, as its own window in a card, built with Orkestri's colours (`tools/reacut`); agents use its MCP. Not made or endorsed by its author |
 | [`orkestri.voicestudio`](extensions/orkestri.voicestudio) | [VoiceStudio](https://github.com/debpalash/VoiceStudio) (AGPL-3.0), local voices, dubbing and transcription, as its own window in a card; agents call its local API. Not made or endorsed by its author |
+| [`orkestri.gitlab`](extensions/orkestri.gitlab) | GitLab: a project's pipelines live (stages, jobs, logs, retry, cancel) and its open merge requests in a card, straight from GitLab's API with your token; nothing runs. Not made or endorsed by GitLab |
+| [`orkestri.airflow`](extensions/orkestri.airflow) | Airflow: an Apache Airflow 2 or 3's DAGs in a card (runs grid, trigger, pause, clear, logs) through a small local proxy; linked agents read and trigger them. Not made or endorsed by the Apache Software Foundation |
+| [`orkestri.openrouter`](extensions/orkestri.openrouter) | OpenRouter: your API keys' limits and usage, credits and usage by model in a card; nothing runs. Not made or endorsed by OpenRouter |
+| [`orkestri.dbeaver`](extensions/orkestri.dbeaver) | [DBeaver](https://github.com/dbeaver/dbeaver) Community (Apache-2.0) inside a card as its own window, its data kept in Orkestri's profile; downloads its official portable build, pinned by sha256. Not made or endorsed by DBeaver Corp. |
 
 ## Layout
 
