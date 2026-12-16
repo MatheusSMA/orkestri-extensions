@@ -1,7 +1,7 @@
 {
-  "version": "1.2.2",
-  "package": "https://github.com/MatheusSMA/orkestri-extensions/releases/download/packages-2026-11-24-warp-tabs/orkestri.warp-oss-1.2.2.zip",
-  "size": 10316,
-  "sha256": "63dd54d95832925ab34972902aaf6376db20bae367d056027966b53de5ed2a74",
-  "signature": "M8phRZHPuYK0FQfQCr0MzCYTYxqvw2ibUW56D7uTVc1W0peODYh1TxY3Da32LPqefBmMz1FPbnosGGfbDTNDDg=="
+  "version": "1.3.0",
+  "package": "https://github.com/MatheusSMA/orkestri-extensions/releases/download/packages-2026-12-16-warp-oss-1.3.0/orkestri.warp-oss-1.3.0.zip",
+  "size": 10312,
+  "sha256": "c787581318ce95a451be2902d941596f0fa12510fa1c6a34f38ea1999d93e4bd",
+  "signature": "iH40HqBzpJycLEFtkCYruQh2/j4NmIB+x5+Vh9OI+QnNGGSMvW1ksZs5VcrRCFtExJXG67snpbVWpa/y0ZSrAg=="
 }
