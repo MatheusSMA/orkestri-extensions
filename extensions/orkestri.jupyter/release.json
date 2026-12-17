@@ -1,7 +1,7 @@
 {
-  "version": "1.2.0",
-  "package": "https://github.com/MatheusSMA/orkestri-extensions/releases/download/packages-2026-11-20-controllers/orkestri.jupyter-1.2.0.zip",
-  "size": 17926258,
-  "sha256": "ab30b06075ec12baeef3c57869004cc927537e3954732573a3fc41d0e1abb4a4",
-  "signature": "eFYT7EWz0iS4KBhPTKPFCTLzSgOwsAGCn3gdrdV3IU/fcFrdLr1HXz8Ni8u1V79FS1NgibJuKRlB2BsdpCd9DQ=="
+  "version": "1.3.0",
+  "package": "https://github.com/MatheusSMA/orkestri-extensions/releases/download/packages-2026-12-17-jupyter-1.3.0/orkestri.jupyter-1.3.0.zip",
+  "size": 17926656,
+  "sha256": "2e2acb32a83f98ec77851a62613040e956fcff70c92ed22e4b1162159e64cf0e",
+  "signature": "7WjfawkaJdAI/rPjXLweDVpmFBc0RIslcGUM+6w66P4tVAGVxEYTUU76TvpvM1S+5Sn5UI3bo1D0fgRDlwW9CA=="
 }
