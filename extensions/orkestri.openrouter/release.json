@@ -1,7 +1,7 @@
 {
-  "version": "1.0.0",
-  "package": "https://github.com/MatheusSMA/orkestri-extensions/releases/download/packages-2026-12-16-gitlab-airflow-openrouter-dbeaver/orkestri.openrouter-1.0.0.zip",
-  "size": 13457,
-  "sha256": "1751bf39f5e4a4bf207008c6d66c3df440fce9371b9d2f488f73cba08b4c517d",
-  "signature": "8viX6GLTNJnOkDGtN5FQPicxcsdxMPkhUQWNYGADD4n9IGJAHYbvG54Z/WXOeBwLwm8w/UJZr3ORbb2B7o/+Cg=="
+  "version": "1.1.0",
+  "package": "https://github.com/MatheusSMA/orkestri-extensions/releases/download/packages-2026-12-18-openrouter-airflow-gitlab-1.1.0/orkestri.openrouter-1.1.0.zip",
+  "size": 16493,
+  "sha256": "a4cec2f5bec2408c72c4c41abab355d383640d6178225108bbda33178ec0a94d",
+  "signature": "dMn2440aMlgDPlTTTRptH+JWQAj5Bx2qTE4MrZ28JHgMiMPbd3bB1CQDIY9wW8EZIsplTL63tfHK2IUN68mwAA=="
 }
